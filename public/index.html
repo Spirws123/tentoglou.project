@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miltos Tentoglou</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="image.jpg" type="image/jpg">
+</head>
+<body>
+
+    <div class="grid-container">
+        <header class="header">
+            <h1>Miltos Tentoglou</h1>
+        </header>
+
+        <nav class="navbar">
+            <ul>
+                <li><a onclick="navigate('bio')">Biography</a></li>
+                <li><a onclick="navigate('photos')">Photos</a></li>
+                <li><a onclick="navigate('achievements')">Achievements</a></li>
+                <li><a onclick="navigate('links')">Links</a></li>
+                <li><a onclick="navigate('admin')">Management</a></li>
+            </ul>
+        </nav>
+
+        <aside class="sidebar">
+            <div id="aside-bio" class="aside-group">
+                <h3>Choose a choise</h3>
+                <button onclick="showSection('bio-early')">First Years</button>
+                <button onclick="showSection('bio-career')">Career</button>
+            </div>
+            
+            <div id="aside-photos" class="aside-group hidden">
+                <h3>Big moments</h3>
+                <button onclick="showSection('photo-tokyo')">Gold Medal in Tokio</button>
+                <button onclick="showSection('photo-training')">Training</button>
+            </div>
+
+            <div id="aside-achievements" class="aside-group hidden">
+                <h3>Categories</h3>
+                <button onclick="fetchData('achievements', 'olympic')">Olympic</button>
+                <button onclick="fetchData('achievements', 'world')">Worldwide</button>
+                <button onclick="fetchData('achievements', 'europe')">European</button>
+            </div>
+
+            <div id="aside-links" class="aside-group hidden">
+                <h3>Categories</h3>
+                <button onclick="fetchData('links', 'social')">Social Media</button>
+                <button onclick="fetchData('links', 'videos')">Video</button>
+                <button onclick="fetchData('links', 'interviews')">Intervirws</button>
+            </div>
+
+            <div id="aside-empty" class="aside-group hidden">
+                <p>Options</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <div id="view-bio">
+                <h2>Biography</h2>
+                <div id="bio-early">
+                    <h3>In his first steps:</h3>
+                    <p>He was born in Grevena on March 18, 1998, he is 1.87m tall and weighs 71 kg. He represents Greece in every event.</p>
+                </div>
+                <div id="bio-career" class="hidden">
+                    <h3>Career:</h3>
+                    <p>Olympic Gold Medalist in Tokyo and World Champion!</p>
+                </div>
+            </div>
+
+            <div id="view-photos" class="hidden">
+                <h2>Images</h2>
+                <div id="photo-tokyo" class="photos-container">
+                      <div class="photo-card">
+                          <img src="images2.jpg" alt="celebration" style="width: 200px; height: auto;">
+                          <p>Celebration!</p>
+                      </div>
+                      <div class="photo-card">
+                        <img src="images3.jpg" alt="jump" style="width: 200px; height: auto;">
+                        <p>The Jump!</p>
+                      </div>
+                </div>
+                <div id="photo-training" class="photos-container hidden">
+                    <div class="photo-card">
+                       <img src="images4.jpg" alt="training" style="width: 100%; height: auto; border-radius: 8px;">
+                       <p>Preheating</p>
+                       <img src="images5.jpg" alt="again" style="width: 100%; height: auto; border-radius: 8px; padding-left: 10px;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-dynamic" class="hidden">
+                <h2 id="dynamic-title">Result</h2>
+    
+                <table border="1" style="width: 100%; border-collapse: collapse;">
+                    <thead id="table-head" style="background: #ddd;"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>   
+
+            <div id="view-admin" class="hidden">
+                <h2>Management</h2>
+                <div id="login-form">
+                    <h3>Login form:</h3>
+                    <input type="text" id="username" placeholder="User name" style="display:block; margin: 10px 0; padding: 5px;">
+                    <input type="password" id="password" placeholder="Password" style="display:block; margin: 10px 0; padding: 5px;">
+                    <button onclick="login()" style="padding: 5px 15px;">Login</button>
+                    <p id="login-error" style="color: red; display: none;">Error</p>
+                </div>
+                <div id="admin-panel" class="hidden">
+                    <h3 style="color: green;">Welcome! Choose an option in the menu</h3>
+                    
+                    <div id="manage-achievements" class="admin-section hidden">
+                        <h4>Add a new discrimination </h4>
+    
+                        <label>Category:</label>
+                        <select id="new-category" style="display:block; margin: 10px 0; padding: 5px;">
+                            <option value="olympic">Olympic Games</option>
+                            <option value="world">World Championship</option>
+                            <option value="europe">Europian Championship</option>
+                        </select>
+
+                        <input type="text" id="new-year" placeholder="Year" style="display:block; margin: 5px 0;">
+                        <input type="text" id="new-title" placeholder="Title" style="display:block; margin: 5px 0;">
+                        <input type="text" id="new-event" placeholder="Event" style="display:block; margin: 5px 0;">
+                        <input type="text" id="new-mark" placeholder="Mark" style="display:block; margin: 5px 0;">
+    
+                        <button onclick="addAchievement()" style="background:green; color:white;">Save</button>
+                   </div>
+
+                   <div id="manage-links" class="admin-section hidden">
+                       <h4>Add a new link</h4>
+                       <input type="text" id="new-link-title" placeholder="Τίτλος Site">
+                       <input type="text" id="new-link-url" placeholder="URL (https://...)">
+                       <button onclick="alert('It will be saved!')">Add</button>
+                   </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            <p>Created by <strong>[Spyridon Kourouniotis]</strong> &copy; 2026</p>
+            <p>Miltos Tentoglou Project</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

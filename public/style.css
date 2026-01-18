@@ -1,0 +1,37 @@
+
+body { font-family: sans-serif; margin: 0; }
+.hidden { display: none !important; } 
+
+.grid-container {
+    display: grid;
+    grid-template-areas: "header header" "nav nav" "aside main" "footer footer";
+    grid-template-columns: 200px 1fr;
+    min-height: 100vh;
+}
+.header { grid-area: header; background: #0056b3; color: white; padding: 20px; text-align: center; }
+.navbar { grid-area: nav; background: #333; overflow: hidden; }
+.navbar li { float: left; list-style: none; }
+.navbar li a { display: block; color: white; padding: 14px 20px; text-decoration: none; cursor: pointer; }
+.navbar li a:hover { background: #ddd; color: black; }
+.sidebar { grid-area: aside; background: #f4f4f4; padding: 20px; }
+.main-content { grid-area: main; padding: 20px; }
+.footer { grid-area: footer; background: #333; color: white; text-align: center; padding: 10px; }
+
+/* Φωτογραφίες */
+.photos-container { display: flex; gap: 10px; }
+.photo-card { 
+    border: 1px solid #ccc; 
+    padding: 20px; 
+    background: #eee; 
+}
+
+.photo-card img {
+    max-width: 100%;
+    border-radius: 4px;
+}
+
+.sidebar { grid-area: aside; background: #f4f4f4; padding: 20px; border-right: 1px solid #ccc; }
+.aside-group button { display: block; width: 100%; padding: 10px; margin-bottom: 5px; cursor: pointer; }
+
+.main-content { grid-area: main; padding: 20px; }
+.footer { grid-area: footer; background: #333; color: white; text-align: center; padding: 10px; }

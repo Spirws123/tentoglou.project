@@ -1,0 +1,38 @@
+{
+  "social": [
+    {
+      "id": 1,
+      "title": "Instagram Profil",
+      "url": "https://instagram.com/miltos_tentoglou"
+    },
+    {
+      "id": 2,
+      "title": "Facebook",
+      "url": "https://facebook.com"
+    }
+  ],
+  "videos": [
+    {
+      "id": 3,
+      "title": "Tokyo 2021 ",
+      "url": "https://www.youtube.com/results?search_query=tentoglou+tokyo"
+    },
+    {
+      "id": 4,
+      "title": "Paris 2024",
+      "url": "https://www.youtube.com/results?search_query=tentoglou+paris"
+    }
+  ],
+  "interviews": [
+    {
+      "id": 5,
+      "title": "Interview",
+      "url": "https://www.ert.gr"
+    },
+    {
+      "id": 6,
+      "title": "SEGAS Statements",
+      "url": "https://www.segas.gr"
+    }
+  ]
+}

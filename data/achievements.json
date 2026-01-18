@@ -1,0 +1,44 @@
+{
+  "olympic": [
+    {
+      "id": 1,
+      "year": "2021",
+      "title": "Gold Medal",
+      "event": "Olympic Games Tokyo",
+      "mark": "8.41m"
+    },
+    {
+      "id": 2,
+      "year": "2024",
+      "title": "Gold Medal",
+      "event": "Olympic Games Paris",
+      "mark": "8.48m"
+    }
+  ],
+  "world": [
+    {
+      "id": 3,
+      "year": "2023",
+      "title": "Gold Medal",
+      "event": "World Championship Budapest",
+      "mark": "8.52m"
+    },
+    {
+      "id": 4,
+      "year": "2022",
+      "title": "Silver Medal",
+      "event": "World Championship Oregon",
+      "mark": "8.32m"
+    }
+  ],
+  "europe": [
+    {
+      "id": 6,
+      "year": 2024,
+      "title": "Gold Medal",
+      "event": "European Championship Rome",
+      "mark": "8.65m"
+    }
+  ]
+}
+
